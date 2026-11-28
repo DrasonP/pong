@@ -43,6 +43,7 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
     clock = pygame.time.Clock()
     scoreFont = pygame.font.Font("./assets/fonts/pong-score.ttf", 32)
     winFont = pygame.font.Font("./assets/fonts/visitor.ttf", 48)
+    messageFont = pygame.font.Font("./assets/fonts/visitor.ttf", 24)
     pointSound = pygame.mixer.Sound("./assets/sounds/point.wav")
     bounceSound = pygame.mixer.Sound("./assets/sounds/bounce.wav")
 
@@ -78,6 +79,8 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
     #Sync and play again variables
     sync = 0
     play_again_requested = False
+    waiting_for_player = True
+    ready_to_restart = False
 
     try: 
         while True:
@@ -160,6 +163,26 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
             pygame.draw.rect(screen, WHITE, topWall)
             pygame.draw.rect(screen, WHITE, bottomWall)
             scoreRect = updateScore(lScore, rScore, screen, WHITE, scoreFont)
+
+            #display waiting and restart messages
+            if waiting_for_player:
+                message = "Waiting for player..."
+                messageY = screenHeight/2
+            elif lScore > 4 or rScore >4:
+                if ready_to_restart:
+                    message = "Waiting for opponent to restart..."
+                else:
+                    message = "Press R to Play Again"
+
+                messageY = screenHeight/2 +50
+            else:
+                message = None
+            #displaying the actual message if there is one
+            if message is not None:
+                messageSurface = messageFont.render(message, False, WHITE, (0,0,0))
+                messageRect = messageSurface.get_rect()
+                messageRect.center = (screenWidth / 2, messageY)
+                screen.blit(messageSurface, messageRect)
             pygame.display.update()
             clock.tick(60)
         
@@ -197,6 +220,10 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
 
             #Recieve opponent info from Server
             serverData = recieveMessage(stream)
+
+            #check player avaliability and restart status
+            waiting_for_player = serverData["waiting_for_player"]
+            ready_to_restart = serverData["ready_to_restart"]
 
             # Update opponent paddle
             if playerPaddle == "left":

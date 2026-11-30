@@ -10,6 +10,7 @@ Group Members & Email Addresses:
 Versioning
 ==========
 
+
 Github Link: 
 https://github.com/DrasonP/pong
 
@@ -26,5 +27,3 @@ Run the following line to install the required libraries for this project:
 
 Known Bugs
 ==========
-- The server doesn't work because the logic isn't yet written.
-- The client doesn't speak to the server

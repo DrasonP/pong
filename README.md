@@ -9,18 +9,18 @@ Group Members & Email Addresses:
 
 Versioning
 ==========
-10/14: Initial Commit, set up readme and some foundation \n
-10/23: Some Server and Client implementation
-10/28: More server implementation
-11/1: Some client implementation (Define joinServer, sendMessage, and recieveMessage functions)
-11/11: More server implementation
-11/13: Fixed the 'send_message()' arguemnts and differing JSON keys between client and server
-11/15: More Client implementation
-11/18: More Server implementation
-11/19: More server implementation
-11/23: Some server/client fixing/formatting
-11/27: Lots of bug fixing on server and client
-11/28: Finishing Client
+10/14: Initial Commit, set up readme and some foundation  
+10/23: Some Server and Client implementation  
+10/28: More server implementation  
+11/1: Some client implementation (Define joinServer, sendMessage, and recieveMessage functions)  
+11/11: More server implementation  
+11/13: Fixed the 'send_message()' arguemnts and differing JSON keys between client and server  
+11/15: More Client implementation  
+11/18: More Server implementation  
+11/19: More server implementation  
+11/23: Some server/client fixing/formatting  
+11/27: Lots of bug fixing on server and client  
+11/28: Finishing Client  
 
 Github Link: 
 https://github.com/DrasonP/pong

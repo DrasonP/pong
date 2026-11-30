@@ -9,7 +9,7 @@ Group Members & Email Addresses:
 
 Versioning
 ==========
-10/14: Initial Commit, set up readme and some foundation\n
+10/14: Initial Commit, set up readme and some foundation \n
 10/23: Some Server and Client implementation
 10/28: More server implementation
 11/1: Some client implementation (Define joinServer, sendMessage, and recieveMessage functions)

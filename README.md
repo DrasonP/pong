@@ -15,9 +15,9 @@ Versioning
 11/1: Some client implementation (Define joinServer, sendMessage, and recieveMessage functions)  
 11/11: More server implementation  
 11/13: Fixed the 'send_message()' arguemnts and differing JSON keys between client and server  
-11/15: More Client implementation  
-11/18: More Server implementation  
-11/19: More server implementation  
+11/15: More Client implementation/bug fixing  
+11/18: More Server implementation/bug fixing  
+11/19: More server implementation/bug fixing  
 11/23: Some server/client fixing/formatting  
 11/27: Lots of bug fixing on server and client  
 11/28: Finishing Client  
